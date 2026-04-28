@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desktop Pet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage" class="stage">
+    <div id="statusBar" class="status-bar" data-interactive="true">
+      <div class="status-item">
+        <span class="status-label">饥饿</span>
+        <div class="status-track"><div id="hungerFill" class="status-fill hunger"></div></div>
+        <span id="hungerText" class="status-value">100%</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">心情</span>
+        <div class="status-track"><div id="moodFill" class="status-fill mood"></div></div>
+        <span id="moodText" class="status-value">100%</span>
+      </div>
+    </div>
+    <div id="pet" class="pet" data-interactive="true" data-pet="dog-oga">
+      <div id="petVisual" class="pet-visual">
+        <div id="petHitbox" class="pet-hitbox" data-interactive="true">
+          <div class="pet-body" id="petBody" data-interactive="true">
+            <div class="pet-head-zone" id="petHeadZone" data-action="pet-head" data-interactive="true"></div>
+            <div class="ear ear-left"></div>
+            <div class="ear ear-right"></div>
+            <div class="inner-ear inner-ear-left"></div>
+            <div class="inner-ear inner-ear-right"></div>
+
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+
+            <div class="cheek cheek-left"></div>
+            <div class="cheek cheek-right"></div>
+
+            <div class="snout"></div>
+            <div class="nose"></div>
+            <div class="mouth"></div>
+
+            <div class="whisker whisker-left"></div>
+            <div class="whisker whisker-right"></div>
+
+            <div class="belly"></div>
+          </div>
+
+          <div class="pet-torso" id="petTorso" data-interactive="true">
+            <div class="pet-belly"></div>
+
+            <div class="pet-leg leg-front-left"></div>
+            <div class="pet-leg leg-front-right"></div>
+            <div class="pet-leg leg-back-left"></div>
+            <div class="pet-leg leg-back-right"></div>
+
+            <div class="pet-tail">
+              <div class="pet-tail-tip"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="speech-bubble" id="bubble" data-interactive="true">你好呀！</div>
+    </div>
+
+    <div id="controlBar" class="control-bar" data-interactive="true">
+      <button class="control-btn" data-action="toggle-roam" data-interactive="true">漫步</button>
+      <button class="control-btn" data-action="speak" data-interactive="true">对话</button>
+      <button class="control-btn" data-action="chat" data-interactive="true">聊天</button>
+      <button class="control-btn" data-action="rest" data-interactive="true">休息</button>
+      <button class="control-btn" data-action="wag" data-interactive="true">摇尾巴</button>
+      <button class="control-btn" data-action="jump" data-interactive="true">跳跃</button>
+      <button class="control-btn" data-action="pet-head" data-interactive="true">摸头</button>
+      <button class="control-btn" data-action="feed" data-interactive="true">喂食</button>
+      <button class="control-btn" data-action="shake" data-interactive="true">握手</button>
+      <button class="control-btn" data-action="roll" data-interactive="true">打滚</button>
+      <button class="control-btn" data-action="toggle-always-on-top" data-interactive="true">置顶</button>
+      <button class="control-btn danger" data-action="quit" data-interactive="true">退出</button>
+    </div>
+
+    <div id="chatPanel" class="chat-panel" data-interactive="true" aria-hidden="true">
+      <div class="chat-header" data-interactive="true">
+        <div class="chat-title" data-interactive="true">和小狗聊天</div>
+        <div class="chat-header-actions" data-interactive="true">
+          <button class="chat-header-btn" data-action="chat-settings" data-interactive="true">设置</button>
+          <button class="chat-header-btn" data-action="chat-close" data-interactive="true">关闭</button>
+        </div>
+      </div>
+      <div id="chatConfig" class="chat-config" data-interactive="true">
+        <label class="chat-label" data-interactive="true">
+          Base URL
+          <input id="llmBaseUrl" class="chat-input" data-interactive="true" placeholder="https://api.openai.com" />
+        </label>
+        <label class="chat-label" data-interactive="true">
+          Model
+          <input id="llmModel" class="chat-input" data-interactive="true" placeholder="gpt-4o-mini" />
+        </label>
+        <label class="chat-label" data-interactive="true">
+          API Key
+          <input id="llmApiKey" class="chat-input" type="password" data-interactive="true" placeholder="sk-..." />
+        </label>
+        <div class="chat-config-actions" data-interactive="true">
+          <button class="chat-config-btn" data-action="chat-save" data-interactive="true">保存</button>
+        </div>
+      </div>
+      <div id="chatMessages" class="chat-messages" data-interactive="true"></div>
+      <div class="chat-input-row" data-interactive="true">
+        <input id="chatInput" class="chat-input" data-interactive="true" placeholder="输入消息，回车发送…" />
+        <button id="chatSend" class="chat-send" data-action="chat-send" data-interactive="true">发送</button>
+      </div>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
